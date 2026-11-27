@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Five Nights at Love</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <main id="game">
+
+        <!-- PANTALLA DE INICIO -->
+        <section id="intro" class="screen active">
+            <div class="date">FAZBEAR ENTERTAINMENT CO.</div>
+
+            <div class="logo">
+                <span>FREDDY FAZBEAR'S</span>
+                <h1>PIZZA</h1>
+                <small>FIVE NIGHTS AT LOVE</small>
+            </div>
+
+            <div class="intro-warning">
+                <p>ADVERTENCIA</p>
+                <p>Se ha detectado una actividad inusual en el establecimiento.</p>
+                <p>Un animatrónico tiene algo importante que comunicarte.</p>
+            </div>
+
+            <button id="startBtn" class="main-btn">
+                COMENZAR NOCHE
+            </button>
+
+            <p class="blink">12:00 AM — NIGHT 01</p>
+            <p class="copyright">Una noche especial en Freddy Fazbear's Pizza</p>
+        </section>
+
+
+        <!-- PRESENTACIÓN DE BONNIE -->
+        <section id="bonnieScreen" class="screen">
+            <div class="top-info">
+                <span>CAM 01</span>
+                <span>12:15 AM</span>
+            </div>
+
+            <div class="bonnie-scene">
+                <div class="spotlight"></div>
+
+                <div class="bonnie">
+                    <div class="ears">
+                        <div></div>
+                        <div></div>
+                    </div>
+
+                    <div class="head">
+                        <div class="eyes">
+                            <div class="eye"></div>
+                            <div class="eye"></div>
+                        </div>
+                        <div class="muzzle"></div>
+                        <div class="nose"></div>
+                        <div class="mouth"></div>
+                    </div>
+
+                    <div class="body">
+                        <div class="bowtie"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialogue">
+                <p class="speaker">BONNIE:</p>
+                <p id="introText">
+                    Hola... ¿sigues ahí?
+                </p>
+            </div>
+
+            <button id="continueBtn" class="main-btn">
+                CONTINUAR
+            </button>
+        </section>
+
+
+        <!-- SISTEMA DE CÁMARAS -->
+        <section id="cameraScreen" class="screen">
+            <div class="top-info">
+                <span>SECURITY SYSTEM</span>
+                <span id="clock">12:30 AM</span>
+            </div>
+
+            <h2 class="section-title">MONITOR DE SEGURIDAD</h2>
+
+            <div class="camera-view">
+                <div class="camera-label" id="cameraLabel">
+                    CAM 01 — SHOW STAGE
+                </div>
+
+                <div class="camera-static" id="cameraStatic">
+                    <div class="camera-message" id="cameraMessage">
+                        SIGNAL CONNECTED
+                    </div>
+                </div>
+
+                <p class="camera-hint" id="cameraHint">
+                    Selecciona una cámara para continuar.
+                </p>
+            </div>
+
+            <div class="camera-buttons">
+                <button class="cam-btn" data-camera="0">CAM 01</button>
+                <button class="cam-btn" data-camera="1">CAM 02</button>
+                <button class="cam-btn" data-camera="2">CAM 03</button>
+            </div>
+
+            <button id="cameraContinue" class="main-btn" disabled>
+                CONTINUAR
+            </button>
+        </section>
+
+
+        <!-- DECLARACIÓN -->
+        <section id="letterScreen" class="screen">
+            <div class="top-info">
+                <span>PERSONAL MESSAGE</span>
+                <span>01:00 AM</span>
+            </div>
+
+            <div class="letter">
+                <div class="letter-header">
+                    FAZBEAR ENTERTAINMENT
+                    <span>CONFIDENTIAL</span>
+                </div>
+
+                <h2>Un mensaje para ti...</h2>
+
+                <div class="letter-content" id="letterContent">
+                    <p>Hola...</p>
+
+                    <p>
+                        Quizás no esperabas encontrar una carta como esta
+                        en un lugar como Freddy Fazbear's Pizza.
+                    </p>
+
+                    <p>
+                        Pero hay algo que realmente quiero decirte.
+                    </p>
+
+                    <p>
+                        Entre tantas noches de incertidumbre y soledad
+                        hay alguien que desde hace poco me inspira a seguir
+                        adelante y me hace muy feli
+                    </p>
+
+                    <p>
+                        No sé si es una falla del sistema o si simplemente
+                        estoy sintiendo algo diferente...
+                    </p>
+
+                    <p>
+                        Pero la verdad es que me gustas.
+                    </p>
+
+                    <p>
+                        Y quería preguntarte algo.
+                    </p>
+                </div>
+
+                <div class="signature">
+                    — Bonnie
+                </div>
+            </div>
+
+            <button id="questionBtn" class="main-btn">
+                VER PREGUNTA
+            </button>
+        </section>
+
+
+        <!-- PREGUNTA FINAL -->
+        <section id="questionScreen" class="screen">
+            <div class="top-info">
+                <span>FINAL NIGHT</span>
+                <span>05:59 AM</span>
+            </div>
+
+            <div class="final-bonnie">
+                🐰
+            </div>
+
+            <h1 class="final-question">
+                ¿ME HARIAS EL HONOR DE SER <br>MI NOVIA?
+            </h1>
+
+            <p class="final-subtitle">
+                Bonnie espera tu respuesta...
+            </p>
+
+            <div class="answer-area" id="answerArea">
+                <button id="yesBtn" class="yes-btn">
+                    ¡SÍ! ❤️
+                </button>
+
+                <button id="noBtn" class="no-btn">
+                    NO
+                </button>
+            </div>
+
+            <p id="noMessage" class="no-message"></p>
+        </section>
+
+
+        <!-- FINAL FELIZ -->
+        <section id="happyScreen" class="screen">
+            <div class="final-bonnie">🐰</div>
+
+            <div class="happy-content">
+                <p class="happy-label">6:00 AM — NIGHT COMPLETED</p>
+
+                <h1>¡LO LOGRAMOS!</h1>
+
+                <h2>Ahora comienza nuestra historia ❤️</h2>
+
+                <p>
+                    Ola crayola, Gracias por llegar asi a mi vida
+                    realmente lo esperaba conectar asi con nadie jajaj
+                    pero realmente me gustas, Tamo
+                </p>
+
+                <p class="happy-signature">
+                    Con cariño, Dante
+                </p>
+            </div>
+
+            <button id="restartBtn" class="main-btn">
+                VOLVER AL INICIO
+            </button>
+        </section>
+
+    </main>
+
+    <div class="bottom-status">
+        <span id="systemStatus">SYSTEM READY</span>
+        <span>FAZBEAR SECURITY v1.0</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
