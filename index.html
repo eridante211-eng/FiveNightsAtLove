@@ -204,14 +204,47 @@
                     ¡SÍ! ❤️
                 </button>
 
-                <button id="noBtn" class="no-btn">
-                    NO
-                </button>
+                <div class="no-zone" id="noZone">
+                    <button id="noBtn" class="no-btn">
+                        NO
+                    </button>
+                </div>
             </div>
 
             <p id="noMessage" class="no-message"></p>
         </section>
 
+
+
+        <!-- RESPUESTA Y MENSAJE PERSONAL -->
+        <section id="responseScreen" class="screen">
+            <div class="top-info">
+                <span>PERSONAL MESSAGE</span>
+                <span>FAZBEAR SECURITY</span>
+            </div>
+
+            <div class="happy-content response-content">
+                <p class="happy-label">MENSAJE RECIBIDO</p>
+                <h2 id="responseTitle">Gracias por responder ❤️</h2>
+                <p id="selectedAnswerText"></p>
+
+                <label class="message-label" for="personalMessage">
+                    ¿Quieres dejarme un mensaje?
+                </label>
+                <textarea
+                    id="personalMessage"
+                    class="personal-message"
+                    maxlength="2000"
+                    placeholder="Escribe aquí lo que quieras decirme... (opcional)"
+                ></textarea>
+                <p class="message-hint">Tu mensaje es opcional. Puedes enviar tu respuesta sin escribir nada.</p>
+
+                <button id="sendResponseBtn" class="main-btn">
+                    ENVIAR RESPUESTA
+                </button>
+                <p id="saveStatus" class="save-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
 
         <!-- FINAL FELIZ -->
         <section id="happyScreen" class="screen">

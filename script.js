@@ -193,11 +193,14 @@ document.getElementById("questionBtn").addEventListener("click", () => {
 // ==========================================
 
 document.getElementById("yesBtn").addEventListener("click", () => {
+    selectedAnswer = "SÍ";
+    document.getElementById("responseTitle").textContent = "¡Qué alegría! ❤️";
+    document.getElementById("selectedAnswerText").textContent =
+        "Has elegido SÍ. Bonnie tiene algo más que preguntarte...";
+    document.getElementById("saveStatus").textContent = "";
+    document.getElementById("personalMessage").value = "";
     sound("success");
-    showScreen("happyScreen");
-
-    document.getElementById("systemStatus").textContent =
-        "NIGHT COMPLETED — 6:00 AM";
+    showScreen("responseScreen");
 });
 
 // ==========================================
@@ -206,10 +209,19 @@ document.getElementById("yesBtn").addEventListener("click", () => {
 
 const noBtn = document.getElementById("noBtn");
 const answerArea = document.getElementById("answerArea");
+const noZone = document.getElementById("noZone");
 const noMessage = document.getElementById("noMessage");
 
 let escapes = 0;
 let noUnlocked = false;
+let selectedAnswer = null;
+
+function resetNoButtonPosition() {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = "50%";
+    noBtn.style.top = "50%";
+    noBtn.style.transform = "translate(-50%, -50%)";
+}
 
 function escapeNoButton() {
     if (noUnlocked) return;
@@ -218,10 +230,10 @@ function escapeNoButton() {
 
     if (escapes >= 5) {
         noUnlocked = true;
-
         noBtn.style.position = "relative";
-        noBtn.style.left = "0";
-        noBtn.style.top = "0";
+        noBtn.style.left = "auto";
+        noBtn.style.top = "auto";
+        noBtn.style.transform = "none";
 
         noMessage.textContent =
             "JAJAJA, Bonnie se cansó de correr. También puedes responder que no.";
@@ -230,11 +242,12 @@ function escapeNoButton() {
         return;
     }
 
-    const maxX = Math.max(0, answerArea.clientWidth - noBtn.offsetWidth);
-    const maxY = Math.max(0, answerArea.clientHeight - noBtn.offsetHeight);
-
-    const randomX = Math.random() * maxX - maxX / 2;
-    const randomY = Math.random() * maxY - maxY / 2;
+    // El botón solo se mueve dentro de su propia zona.
+    // Esta zona es independiente del botón SÍ, así que nunca lo cubrirá.
+    const maxX = Math.max(0, (noZone.clientWidth - noBtn.offsetWidth) / 2);
+    const maxY = Math.max(0, (noZone.clientHeight - noBtn.offsetHeight) / 2);
+    const randomX = (Math.random() * 2 - 1) * maxX;
+    const randomY = (Math.random() * 2 - 1) * maxY;
 
     noBtn.style.position = "absolute";
     noBtn.style.left = "50%";
@@ -243,7 +256,6 @@ function escapeNoButton() {
         `translate(calc(-50% + ${randomX}px), calc(-50% + ${randomY}px))`;
 
     noMessage.textContent = "¡Bonnie no quiere que te vayas!";
-
     sound("error");
 }
 
@@ -255,10 +267,79 @@ noBtn.addEventListener("click", () => {
         return;
     }
 
-    noMessage.textContent =
-        "Gracias por ser sincera. Tu respuesta será respetada. ❤️";
-
+    selectedAnswer = "NO";
+    document.getElementById("responseTitle").textContent = "Gracias por responder";
+    document.getElementById("selectedAnswerText").textContent =
+        "Has elegido NO. Gracias por ser sincera. Tu respuesta será respetada. ❤️";
+    document.getElementById("saveStatus").textContent = "";
+    document.getElementById("personalMessage").value = "";
     sound("click");
+    showScreen("responseScreen");
+});
+
+// ==========================================
+// GUARDAR RESPUESTA EN GOOGLE SHEETS
+// ==========================================
+
+// Después de publicar el proyecto de Apps Script como aplicación web,
+// pega aquí la URL que termina en /exec.
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_A3wdTBZLAFpjF_qDDiD2g2Loo7I_xzna8URF-h5oF2HF5haO6ON_Svj_HAu1Ljw/exec";
+
+document.getElementById("sendResponseBtn").addEventListener("click", async () => {
+    const sendButton = document.getElementById("sendResponseBtn");
+    const status = document.getElementById("saveStatus");
+    const message = document.getElementById("personalMessage").value.trim();
+
+    if (!selectedAnswer) {
+        status.textContent = "No se pudo identificar tu respuesta. Vuelve a intentarlo.";
+        return;
+    }
+
+    if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+        status.textContent = "Falta configurar la conexión de Google Sheets.";
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = "ENVIANDO...";
+    status.textContent = "Transmitiendo respuesta...";
+
+    const payload = {
+        respuesta: selectedAnswer,
+        mensaje: message,
+        fecha: new Date().toISOString()
+    };
+
+    try {
+        // no-cors evita el bloqueo CORS típico de Apps Script.
+        // El navegador no permite leer la respuesta del servidor en este modo.
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        status.textContent =
+            "Solicitud enviada. Gracias por dejar tu respuesta. ❤️";
+
+        if (selectedAnswer === "SÍ") {
+            document.getElementById("systemStatus").textContent =
+                "NIGHT COMPLETED — 6:00 AM";
+            setTimeout(() => showScreen("happyScreen"), 1200);
+        } else {
+            status.textContent =
+                "Respuesta enviada. Gracias por tu sinceridad. ❤️";
+            sendButton.textContent = "RESPUESTA ENVIADA";
+        }
+    } catch (error) {
+        status.textContent =
+            "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
+        sendButton.disabled = false;
+        sendButton.textContent = "REINTENTAR ENVÍO";
+    }
 });
 
 // ==========================================
@@ -279,11 +360,16 @@ document.getElementById("restartBtn").addEventListener("click", () => {
     cameraButtons.forEach(btn => btn.classList.remove("selected"));
 
     noBtn.style.position = "relative";
-    noBtn.style.left = "0";
-    noBtn.style.top = "0";
+    noBtn.style.left = "auto";
+    noBtn.style.top = "auto";
     noBtn.style.transform = "none";
+    selectedAnswer = null;
+    document.getElementById("personalMessage").value = "";
+    document.getElementById("saveStatus").textContent = "";
+    document.getElementById("sendResponseBtn").disabled = false;
+    document.getElementById("sendResponseBtn").textContent = "ENVIAR RESPUESTA";
 
-    noMessage.textContent = "";
+    noMessage.textContent = ""; 
 
     document.getElementById("systemStatus").textContent =
         "SYSTEM READY";

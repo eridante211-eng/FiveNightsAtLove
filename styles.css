@@ -517,6 +517,88 @@ button {
     font-size: 13px;
 }
 
+
+/* RESPUESTA Y MENSAJE PERSONAL */
+.no-zone {
+    position: relative;
+    width: 150px;
+    height: 76px;
+    flex: 0 0 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-zone .no-btn {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    white-space: nowrap;
+}
+
+.response-content {
+    width: 100%;
+    max-width: 570px;
+    text-align: left;
+}
+
+.response-content h2 {
+    text-align: center;
+}
+
+.message-label {
+    display: block;
+    color: #d5c5a3;
+    margin: 22px 0 10px;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.personal-message {
+    display: block;
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    padding: 14px;
+    border: 1px solid #765b48;
+    background: #090909;
+    color: #eee;
+    font: 14px/1.6 'Share Tech Mono', monospace;
+}
+
+.personal-message:focus {
+    outline: 1px solid #9d2424;
+    border-color: #9d2424;
+}
+
+.message-hint, .save-status {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.save-status {
+    min-height: 20px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+#sendResponseBtn {
+    display: block;
+    margin: 18px auto 0;
+}
+
+@media (max-width: 500px) {
+    .no-zone {
+        width: 125px;
+        flex-basis: 125px;
+    }
+
+    .response-content {
+        padding: 18px;
+    }
+}
+
 /* FINAL */
 
 .happy-content {
