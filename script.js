@@ -283,7 +283,7 @@ noBtn.addEventListener("click", () => {
 
 // Después de publicar el proyecto de Apps Script como aplicación web,
 // pega aquí la URL que termina en /exec.
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_A3wdTBZLAFpjF_qDDiD2g2Loo7I_xzna8URF-h5oF2HF5haO6ON_Svj_HAu1Ljw/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8OBM6fP_3brBdkREZwCvGz9AoYRc7TVbIsQQaShTYFqGbjHlsCCvJFlhvtZT6c1w/exec";
 
 document.getElementById("sendResponseBtn").addEventListener("click", async () => {
     const sendButton = document.getElementById("sendResponseBtn");
